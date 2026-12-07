@@ -336,7 +336,13 @@ const handleMeeting = async (e: React.MouseEvent<HTMLButtonElement>) => {
           >
             SCHEDULE A MEETING
           </h1>
-          <div className="w-full h-full nes-container justify-center is-rounded is-dark text-2xl md:text-base text-left md:text-center overflow-auto max-h-[70vh] p-10">
+          <div className="relative">
+          {/* inert blocks keyboard focus as well as clicks */}
+          <div
+            {...{ inert: "" }}
+            aria-hidden="true"
+            className="w-full h-full nes-container justify-center is-rounded is-dark text-2xl md:text-base text-left md:text-center overflow-auto max-h-[70vh] p-10 blur-[3px] opacity-60 pointer-events-none select-none"
+          >
             <div className="flex flex-col lg:flex-row w-full gap-6">
               <div className="w-full lg:w-1/3">
                 <Calendar selectDate={handleDate} />
@@ -512,6 +518,12 @@ const handleMeeting = async (e: React.MouseEvent<HTMLButtonElement>) => {
                   </Button>
                 )}
               </div>
+            </div>
+          </div>
+            <div className="absolute inset-0 z-10 flex items-center justify-center p-4 cursor-not-allowed">
+              <p role="status" className="nes-container is-rounded is-dark max-w-md text-center text-sm md:text-base">
+                Since meetings are being scheduled by the core team, meeting scheduler is inactive
+              </p>
             </div>
           </div>
 
